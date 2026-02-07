@@ -1,0 +1,21 @@
+
+using Storix_BE.Repository.Implementation;
+using Storix_BE.Repository.Interfaces;
+
+namespace Storix_BE.API.Configuration
+{
+    public static class RepositoryConfiguration
+    {
+        public static IServiceCollection AddRepositoryConfiguration(this IServiceCollection services, IConfiguration configuration)
+        {
+
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IWarehouseAssignmentRepository, WarehouseAssignmentRepository>();
+            services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<IInventoryInboundRepository, InventoryInboundRepository>();
+            services.AddScoped<ISupplierRepository, SupplierRepository>();
+            services.AddScoped<IInventoryOutboundRepository, InventoryOutboundRepository>();
+            return services;
+        }
+    }
+}
